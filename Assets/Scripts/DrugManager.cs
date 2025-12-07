@@ -5,10 +5,10 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
 //using System.Runtime.Serialization.Formatters.Binary;
-using Unity.Notifications.Android;
+//using Unity.Notifications.Android;
 using System;	//for DateTime
 //using System.IO;
-using NotificationSamples;
+//using NotificationSamples;
 
 public class DrugManager : MonoBehaviour
 {
@@ -44,16 +44,16 @@ public class DrugManager : MonoBehaviour
     public GameObject Card3;
     public GameObject Card4;
 
-    private GameNotificationsManager manager;
-    public const string ChannelId = "game_channel0";
+   // private GameNotificationsManager manager;
+  //  public const string ChannelId = "game_channel0";
 
     void Start()
     {
         TextAsset asset = Resources.Load("Data/database") as TextAsset;
         db = JsonUtility.FromJson<Entry>(asset.text);
 
-        var c1 = new GameNotificationChannel(ChannelId, "Game Alerts", "Game notifications");
-        manager.Initialize(c1);
+      //  var c1 = new GameNotificationChannel(ChannelId, "Game Alerts", "Game notifications");
+      //  manager.Initialize(c1);
 
         _timeLeft = Static.time;
 
@@ -63,7 +63,7 @@ public class DrugManager : MonoBehaviour
 
     void Awake()
     {
-       manager = GetComponent<GameNotificationsManager>();
+       //manager = GetComponent<GameNotificationsManager>();
 }
 
 
@@ -104,7 +104,7 @@ public class DrugManager : MonoBehaviour
               PlayerPrefs.Save();
     }
 
-    public void SendNotification(string title, string body, DateTime deliveryTime,
+    /*public void SendNotification(string title, string body, DateTime deliveryTime,
         int? badgeNumber = null, bool reschedule = false, string channelId = null,
         string smallIcon = null, string largeIcon = null)
     {
@@ -138,9 +138,9 @@ public class DrugManager : MonoBehaviour
     private string largeIconName = "icon_1";
 
     #endregion
-    private double shortDelay = 0;
+    private double shortDelay = 0;*/
 
-    public void ShortNote()
+    /*public void ShortNote()
      {
          string title = "Стадия " + Static.stage;
          string body = Static.text;
@@ -148,7 +148,7 @@ public class DrugManager : MonoBehaviour
          string channel = ChannelId;
          SendNotification(title, body, deliverTime, channelId: channel,
              smallIcon: smallIconName, largeIcon: largeIconName);
-     }
+     }*/
 
     public void StartDrug()
     {
@@ -279,7 +279,7 @@ public class DrugManager : MonoBehaviour
         public void StartStage0() //до срабатывания; доступна только 1 стадия
         {
         SavePrefs();
-        manager.Platform.CancelAllScheduledNotifications();
+        //manager.Platform.CancelAllScheduledNotifications();
 
         TimerButton.GetComponent<Image>().sprite = Resources.Load<Sprite>("Design/Buttons/roundButton_timer");
 
@@ -309,9 +309,9 @@ public class DrugManager : MonoBehaviour
             Card4.GetComponent<Button>().enabled = false;
             Card4.GetComponent<EventTrigger>().enabled = false;
 
-        shortDelay = 5;
+       // shortDelay = 5;
         Static.text = Static.text1;
-        ShortNote();
+        //ShortNote();
 
         if (Static.sound == 1)
             {
@@ -329,14 +329,14 @@ public class DrugManager : MonoBehaviour
         public void StartStage1() //1 стадия, доступна 2 стадия
         {
         SavePrefs();
-        manager.Platform.CancelAllScheduledNotifications();
+        //manager.Platform.CancelAllScheduledNotifications();
 
         StopAllCoroutines();
             Static.stage = 1;
 
         Static.text = Static.text2;
-        shortDelay = Static.time1;
-        ShortNote();
+        //shortDelay = Static.time1;
+        //ShortNote();
 
         Card1.GetComponent<Button>().enabled = true;
             Card1.GetComponent<EventTrigger>().enabled = true;
@@ -371,14 +371,14 @@ public class DrugManager : MonoBehaviour
         public void StartStage2() //2 стадия, доступны 1 и 3, 1 серая
         {
         SavePrefs();
-        manager.Platform.CancelAllScheduledNotifications();
+        //manager.Platform.CancelAllScheduledNotifications();
 
         StopAllCoroutines();
             Static.stage = 2;
 
         Static.text = Static.text3;
-        shortDelay = Static.time2;
-        ShortNote();
+        //shortDelay = Static.time2;
+        //ShortNote();
 
         Card1.GetComponent<Button>().enabled = true;
             Card1.GetComponent<EventTrigger>().enabled = true;
@@ -411,14 +411,14 @@ public class DrugManager : MonoBehaviour
         public void StartStage3() //3 стадия, доступны 2 и 4, 1 и 2 серые
         {
         SavePrefs();
-        manager.Platform.CancelAllScheduledNotifications();
+        //manager.Platform.CancelAllScheduledNotifications();
 
         StopAllCoroutines();
             Static.stage = 3;
 
         Static.text = Static.effect;
-        shortDelay = Static.time3;
-        ShortNote();
+        //shortDelay = Static.time3;
+        //ShortNote();
 
         Card1.GetComponent<Button>().enabled = false;
             Card1.GetComponent<EventTrigger>().enabled = false;
@@ -452,14 +452,14 @@ public class DrugManager : MonoBehaviour
         public void StartStage4() //4 стадия, 1-3 серые, 1-2 недоступы, противоядие недоступно
         {
         SavePrefs();
-        manager.Platform.CancelAllScheduledNotifications();
+        //manager.Platform.CancelAllScheduledNotifications();
 
         StopAllCoroutines();
             Static.stage = 4;
 
         Static.text = "Нормальное состояние";
-        shortDelay = Static.time0;
-        ShortNote();
+        //shortDelay = Static.time0;
+        //ShortNote();
 
         Static.drug = 0;
 
